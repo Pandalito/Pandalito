@@ -1,0 +1,533 @@
+/* METODOLOGÍA BEM: bloque__elemento--modificador
+   .btn            = bloque (una pieza independiente)
+   .btn__icono     = elemento (parte de un bloque)
+   .btn--lleno     = modificador (variante del bloque) */
+
+/* VARIABLES: fuentes y colores. Cada tema es un grupo de colores ---- */
+:root {
+  --titulo: "poiret one", sans-serif;
+  --texto: "JetBrains Mono", monospace;
+  --margen: 48px; /* espacio a los lados; cada breakpoint define el suyo */
+  --alto-header: 80px;
+}
+[data-theme="dark"] {
+  --bg: #0a090a;
+  --ink: #fff;
+  --ink-soft: #ccc;
+  --accent: #b069db;
+  --on-accent: #0a090a; /* color del texto sobre un fondo morado */
+  --line: #2a2030;
+  --borde: #4a3560;
+  --card: #130f17;
+}
+[data-theme="light"] {
+  --bg: #faf7fd;
+  --ink: #0a090a;
+  --ink-soft: #3b3340;
+  --accent: #7c3aed;
+  --on-accent: #fff;
+  --line: #e3d9f0;
+  --borde: #b9a3d6;
+  --card: #fff;
+}
+
+/* BASE ----------------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+} /* los enlaces #ancla se deslizan */
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--texto);
+  font-weight: 300;
+  line-height: 1.7;
+  transition:
+    background 0.4s ease,
+    color 0.4s ease;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.contenedor {
+  width: 100%;
+  padding: 0 var(--margen);
+}
+
+/* tipografía de títulos: los tres usan la fuente elegante */
+.inicio__titulo,
+.titulo-seccion,
+.proyecto__titulo {
+  font-family: var(--titulo);
+  line-height: 1.1;
+}
+
+/* HEADER --------------------------------------------------------- */
+.header {
+  position: fixed; /* se queda arriba aunque bajes */
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: var(--alto-header);
+  padding: 0 var(--margen);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  transition: background 0.4s ease;
+}
+.header__logo {
+  margin-right: auto; /* empuja el menú y los botones a la derecha */
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+/* NAV */
+.nav__lista {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+.nav__link {
+  display: inline-block;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent; /* línea invisible: no mueve nada al activarse */
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  transition:
+    color 0.25s,
+    border-color 0.25s;
+}
+.nav__link:hover {
+  color: var(--ink);
+}
+.nav__link--activo {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+} /* sección actual */
+
+/* BOTÓN DE TEMA y BOTÓN DEL MENÚ */
+.tema,
+.menu-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: 0;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: color 0.25s;
+}
+.tema:hover,
+.menu-btn:hover {
+  color: var(--ink);
+}
+.menu-btn {
+  display: none;
+  font-size: 1.6rem;
+}
+.menu-btn::after {
+  content: "☰";
+}
+.menu-btn--abierto::after {
+  content: "✕";
+} /* modificador: menú abierto */
+.tema__icono {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* en oscuro se ve el sol (para ir a claro); en claro se ve la luna */
+[data-theme="dark"] .tema__icono--luna,
+[data-theme="light"] .tema__icono--sol {
+  display: none;
+}
+
+/* PANTALLA: cada sección del main ocupa todo el ancho y alto de la ventana */
+.pantalla {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh; /* alto real de la pantalla en móviles */
+  display: flex;
+  align-items: center; /* centra el contenido en vertical */
+  padding: var(--alto-header) 0 48px; /* deja libre el espacio del header */
+}
+.pantalla--borde {
+  border-top: 1px solid var(--line);
+}
+
+/* BOTÓN (.btn) con dos variantes */
+.btn {
+  display: inline-block;
+  padding: 14px 26px;
+  border: 1px solid var(--accent);
+  font-weight: 600;
+  transition: opacity 0.25s;
+}
+.btn:hover {
+  opacity: 0.85;
+}
+.btn--lleno {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.btn--borde {
+  color: var(--accent);
+}
+
+/* INICIO --------------------------------------------------------- */
+.inicio__contenido {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 2 columnas iguales */
+  gap: 56px;
+  align-items: center;
+}
+.inicio__titulo {
+  text-transform: uppercase;
+  font-size: 4.5rem;
+  font-weight: 200;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+  white-space: nowrap; /* nunca se parte en dos líneas */
+}
+.inicio__lema {
+  max-width: 28ch;
+  margin: 24px 0 36px;
+  font-size: 1.5rem;
+  color: var(--ink-soft);
+}
+.inicio__botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.inicio__figura {
+  display: flex;
+  justify-content: center;
+}
+
+/* EL PENSADOR: los colores vienen de las variables, así cambian con el tema */
+.pensador {
+  display: block;
+  height: 330px;
+  width: auto;
+  overflow: visible; /* evita que el borde del trazo se corte */
+}
+.pensador__agujero,
+.pensador__ojo {
+  fill: var(--ink);
+  transition: fill 0.4s ease;
+}
+.pensador__cuerpo {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: .9;
+  stroke-linejoin: miter;
+  transition: stroke 0.4s ease;
+}
+
+/* TÍTULO DE SECCIÓN (se usa en las tres secciones) --------------- */
+.titulo-seccion {
+  margin-bottom: 28px;
+  font-size: 3rem;
+  font-weight: 300;
+}
+
+/* UN POCO DE MÍ -------------------------------------------------- */
+.sobre-mi__contenido {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+}
+.sobre-mi__texto {
+  max-width: 60ch;
+  margin-bottom: 16px;
+  color: var(--ink-soft);
+}
+.sobre-mi__nombre {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* CHIPS (lista de skills y tecnologías) */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 12px;
+  list-style: none;
+}
+.chips__item {
+  padding: 8px 16px;
+  border: 1px solid var(--borde);
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+/* MIS AVANCES: tarjeta del proyecto ------------------------------ */
+.proyecto {
+  max-width: 760px;
+  padding: 32px;
+  background: var(--card);
+  border: 1px solid var(--borde);
+}
+.proyecto__tipo {
+  font-size: 0.85rem;
+  color: var(--accent);
+}
+.proyecto__titulo {
+  margin: 8px 0 12px;
+  font-size: 1.6rem;
+  font-weight: 400;
+}
+.proyecto__descripcion {
+  max-width: 60ch;
+  margin-bottom: 20px;
+  color: var(--ink-soft);
+}
+
+/* CONTACTO ------------------------------------------------------- */
+.contacto {
+  text-align: center;
+}
+.contacto__texto {
+  margin-bottom: 28px;
+  color: var(--ink-soft);
+}
+
+/* FOOTER --------------------------------------------------------- */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 32px var(--margen);
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+.footer__redes {
+  display: flex;
+  gap: 20px;
+  font-size: 1.4rem;
+}
+.footer__link {
+  color: var(--ink);
+  transition: color 0.25s;
+}
+.footer__link:hover {
+  color: var(--accent);
+}
+
+/* ============================================================
+   MEDIA QUERIES: 3 breakpoints. Lo de arriba es la versión de
+   escritorio. El orden importa: cada bloque va después del anterior
+   y puede sobrescribirlo.
+   1) Móvil (vertical)        hasta 900px de ancho
+   2) Móvil horizontal        pantalla apaisada y poco alta
+   3) Pantallas muy pequeñas  hasta 350px de ancho
+   ============================================================ */
+
+/* 1) MÓVIL ------------------------------------------------------- */
+@media (max-width: 900px) {
+  :root {
+    --margen: 20px;
+  }
+
+  /* el menú se esconde y se abre con el botón ☰ (que pasa a ✕) */
+  .menu-btn {
+    display: grid;
+  }
+  .nav {
+    display: none;
+  }
+  .nav--abierto {
+    /* modificador: menú abierto, ocupa toda la pantalla */
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    height: 100dvh;
+    padding: var(--alto-header) var(--margen) 0;
+    background: var(--bg);
+  }
+  .nav__lista {
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    text-align: center;
+  }
+  .nav__link {
+    font-size: 1.6rem;
+  }
+
+  /* con el menú abierto no hay scroll */
+  .menu-abierto,
+  .menu-abierto body {
+    overflow: hidden;
+  }
+  /* el logo, el botón de tema y el ✕ quedan por encima del menú */
+  .header__logo,
+  .tema,
+  .menu-btn {
+    position: relative;
+    z-index: 11;
+  }
+  .menu-abierto .header__logo {
+    pointer-events: none;
+  } /* el logo no sirve para salir */
+
+  /* de 2 columnas a 1 */
+  .inicio__contenido,
+  .sobre-mi__contenido {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .inicio__titulo {
+    font-size: 3.5rem;
+  } /* 56px */
+  .inicio__lema {
+    font-size: 1.1rem;
+  }
+  .pensador {
+    height: 260px;
+  }
+  .titulo-seccion {
+    font-size: 2.2rem;
+  }
+}
+
+/* 1b) MÓVIL VERTICAL: el contenido de las secciones va centrado -- */
+@media (max-width: 900px) and (orientation: portrait) {
+  .inicio__texto,
+  .sobre-mi__contenido,
+  .titulo-seccion,
+  .proyecto {
+    text-align: center;
+  }
+  .inicio__lema {
+    margin: 24px auto 36px;
+  } /* auto a los lados centra el bloque */
+  .sobre-mi__texto {
+    margin: 0 auto 16px;
+  }
+  .proyecto {
+    margin: 0 auto;
+  }
+  .proyecto__descripcion {
+    margin: 0 auto 20px;
+  }
+  .inicio__botones,
+  .chips {
+    justify-content: center;
+  }
+}
+
+/* 2) MÓVIL HORIZONTAL: se mide por el alto, no por el ancho ------ */
+@media (max-height: 500px) and (orientation: landscape) {
+  :root {
+    --margen: 24px;
+    --alto-header: 56px;
+  }
+
+  .pantalla {
+    padding-bottom: 24px;
+  }
+  .inicio__contenido,
+  .sobre-mi__contenido {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .inicio__titulo {
+    font-size: 3rem;
+  } /* 48px */
+  .inicio__lema {
+    margin: 12px 0 20px;
+    font-size: 1rem;
+  }
+  .btn {
+    padding: 10px 18px;
+  }
+  .pensador {
+    height: 200px;
+  }
+  .titulo-seccion {
+    margin-bottom: 16px;
+    font-size: 1.8rem;
+  }
+  .nav__lista {
+    gap: 12px;
+  }
+  .nav__link {
+    font-size: 1.2rem;
+  }
+}
+
+/* 3) PANTALLAS MUY PEQUEÑAS: 350px de ancho o menos -------------- */
+@media (max-width: 350px) {
+  :root {
+    --margen: 16px;
+    --alto-header: 64px;
+  }
+
+  .header {
+    gap: 8px;
+  }
+  .inicio__contenido,
+  .sobre-mi__contenido {
+    gap: 32px;
+  }
+
+  .inicio__titulo {
+    font-size: 3rem;
+  } /* 48px */
+  .inicio__lema {
+    font-size: 1rem;
+  }
+  .btn {
+    padding: 12px 20px;
+  }
+  .pensador {
+    height: 200px;
+  }
+  .titulo-seccion {
+    font-size: 1.8rem;
+  }
+  .proyecto {
+    padding: 20px;
+  }
+}
+
+/* respeta a quien pide menos animaciones */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}
